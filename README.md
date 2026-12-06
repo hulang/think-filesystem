@@ -124,16 +124,20 @@ composer require hulang/think-filesystem
 ],
 'web' => [
     'type' => 'web',
-    // 自定义配置
-    'secret_id' => 'd73d84e14cf8cd0c53855c2bea35e95ecf00689b',
-    'secret_key' => '5003aec07e6a2591ef2b9ed5b6e31555ab4bea33',
+    // 密钥与接口地址请配置在应用中，不要提交到仓库
+    'secret_id' => 'your-secret-id',
+    'secret_key' => 'your-secret-key',
     'bucket' => 'bucket',
-    // 请求接口
-    'domain' => 'https://img.你自己的域名.cn/上传接口',
-    // 访问URL
+    // 请求接口（上传 / delete、list、move、copy 等 action 操作）
+    'domain' => 'https://api.你自己的域名.cn/上传接口',
+    // 访问URL（公开直链根地址，必填；read/fileExists/文件大小等读取类操作依赖它）
     'url' => 'https://img.你自己的域名.cn/',
 ],
 ```
+
+> web 驱动能力说明：write 走上传接口；read / exists / size / mime / 修改时间走 `url` 直链的 GET/HEAD；
+> delete / list / move / copy 需要服务端支持 `action` 协议（见 hulang/filesystem-web README），
+> 服务端未支持时会抛出 Flysystem 标准异常（不会假装成功）。
 
 第三步： 开始使用。 请参考thinkphp文档
 文档地址：[https://www.kancloud.cn/manual/thinkphp6_0/1037639 ](https://www.kancloud.cn/manual/thinkphp6_0/1037639 )

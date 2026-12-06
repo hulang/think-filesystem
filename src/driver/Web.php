@@ -10,16 +10,18 @@ use hulang\web\WebAdapter;
 class Web extends Driver
 {
     /**
-     * 配置参数
+     * 配置参数（密钥与接口地址请在应用配置 filesystem.disks.* 中覆盖，不要写入仓库）
      * @var array
      */
     protected $config = [
-        // 磁盘路径对应的外部URL路径
-        'domain' => 'https://img.zjjcl.cn',
+        // 上传/操作接口地址（POST {ops, path, content} / {ops, action, path}）
+        'domain' => '',
+        // 公开访问直链根地址（必填，read/fileExists/元数据等读取类操作依赖它）
+        'url' => '',
         // 密钥ID
-        'secret_id' => 'd73d84e14cf8cd0c53855c2bea35e95ecf00689b',
+        'secret_id' => '',
         // 密钥KEY
-        'secret_key' => '5003aec07e6a2591ef2b9ed5b6e31555ab4bea33',
+        'secret_key' => '',
         // 储存桶名称
         'bucket' => 'file',
     ];
@@ -39,10 +41,12 @@ class Web extends Driver
      */
     public function getUrl(string $path)
     {
-        if (isset($this->config['url'])) {
+        if (!empty($this->config['url'])) {
             return $this->concatPathToUrl($this->config['url'], $path);
         }
 
-        return parent::url($path);
+        // 注意：这里不能回落到 parent::url()——Driver::url() 会按 method_exists 回调到
+        // 本方法，形成无限递归。url 未配置时直接给出明确错误。
+        throw new \RuntimeException('web 磁盘未配置访问直链 url，无法生成文件访问地址');
     }
 }

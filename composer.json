@@ -15,7 +15,7 @@
         "league/flysystem-read-only": "^3.3",
         "yzh52521/flysystem-oss": "^3.0",
         "yzh52521/flysystem-obs": "^3.0",
-        "hulang/filesystem-web": "^0.0.1",
+        "hulang/filesystem-web": "^0.1.0",
         "overtrue/flysystem-qiniu": "^3.0",
         "overtrue/flysystem-cos": "^5.0.0",
         "voku/portable-ascii": "^2.0.0"
